@@ -36,6 +36,12 @@ jobs:
       - name: Pages close their tags, resolve their assets and keep their wiring
         run: python3 tools/check-pages.py
 
+      # Commercial licences are sold only while commercialSales is true in
+      # assets/flags.js. Hiding the Buy buttons would still leave a live checkout
+      # behind them, so this runs the checkout code with the flag both ways.
+      - name: Nothing is sold while the sales flag is off
+        run: node tools/test-sales-flag.js
+
       # The tier tables once showed SEK for the bands Paddle prices and EUR for
       # the rest of the page. This pins the one-currency rule in tier-prices.js.
       # Node ships on ubuntu-latest and the test needs only its standard library.

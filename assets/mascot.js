@@ -48,7 +48,8 @@
       'MessageDigest keeps state between update() and digest(). Share one across threads and two hashes get mixed. SHARED_MESSAGE_DIGEST catches it.',
       'It needs Java 21 or newer. Virtual threads arrived in 21, and so did a whole family of detectors for them.',
       'Free for non-commercial use under PolyForm Noncommercial 1.0.0. No license key needed.',
-      'A commercial license covers every developer in the band you buy. No per-seat keys.',
+      ...(window.SITE_FLAGS?.commercialSales
+        ? ['A commercial license covers every developer in the band you buy. No per-seat keys.'] : []),
       'JDBC connections, statements and result sets are not for sharing between threads. JDBC_CONNECTION_SHARED notices when you do.',
       'It also flags false sharing, livelocks, and explicit System.gc() calls in the middle of a concurrent test.',
       'The library is 52,000 lines of Java. Its tests are another 42,000, and the worked examples 28,000 on top of that. The tests are not the small half.',

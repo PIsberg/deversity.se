@@ -1,7 +1,7 @@
 /* Vanilla JavaScript for the llm-light page. No build step, no dependencies. */
 
 // ============================================================================
-// Paddle configuration: THE ONLY CODE THAT NEEDS EDITING TO GO LIVE
+// Paddle configuration. Used only while commercialSales is true in assets/flags.js
 // ============================================================================
 //
 // llm-light has no Paddle products yet. Every price ID below ends in _UNSET,
@@ -19,8 +19,10 @@
 //      is blocked. tools/check-pages.py fails on a euro amount without data-eur.
 //   3. Rewrite the Commercial card in #licensing, which still says checkout is
 //      not open, and add llm-light to terms.html and refunds.html.
+//   4. Set commercialSales to true in assets/flags.js, which turns on sales for
+//      every product on the site.
 //
-// As soon as the token and at least one price ID are set, the table appears
+// With sales on, the token set and at least one price ID set, the table appears
 // and its Buy buttons open a checkout. A tier still left _UNSET degrades to a
 // mailto: link, so a partly configured catalogue is safe to publish.
 //
@@ -51,6 +53,9 @@ const isOnSale = (tier) => Boolean(tier) && isConfigured(tier.priceId)
   && (!tier.addons || isConfigured(PADDLE.addonPriceId));
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Commercial sales are off unless assets/flags.js says otherwise.
+  if (!window.SITE_FLAGS?.commercialSales) return;
+
   const status = document.getElementById('checkout-status');
   const live = document.getElementById('tiers-live');
   const pending = document.getElementById('tiers-pending');

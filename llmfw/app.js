@@ -1,7 +1,7 @@
 /* Vanilla JavaScript for the llm-fw page. No build step, no dependencies. */
 
 // ============================================================================
-// Paddle configuration — THE ONLY PART THAT NEEDS EDITING TO GO LIVE
+// Paddle configuration. Used only while commercialSales is true in assets/flags.js
 // ============================================================================
 //
 // Fill these in from the Paddle dashboard (Catalog → Products → Prices) and the
@@ -69,6 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 2. Commercial licence checkout (Paddle)
   // ==========================================
+  // Commercial sales are off unless assets/flags.js says otherwise.
+  if (!window.SITE_FLAGS?.commercialSales) return;
+
   const status = document.getElementById('checkout-status');
   const buyButtons = Array.from(document.querySelectorAll('button.buy[data-tier-key]'));
 
