@@ -58,7 +58,6 @@
       '144 example projects sit in the repo, one per bug shape: the buggy service, the sequential test that passes on it, and the @AsyncTest that does not.',
       'A consumer fixture resolves the published artifact exactly like a downstream user would, so "it works outside our own build" is something CI checks rather than something the README claims.',
       'All of it is public on GitHub. Every detector, every test, every example, the licence and the build. Nothing about how I was found is hidden from you.',
-      'async-test-lib has a whole chapter in the book Vibe Coding Architecture at Scale. Chapter 17, The Asynchronous Trap. I am not in it. I would have been the best part.',
     ],
     // Nice things about the library. Opinions, clearly labelled as such.
     nice: [
