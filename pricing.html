@@ -23,6 +23,7 @@
 <link rel="preload" href="/assets/fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="/assets/flags.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,7 +43,7 @@
         <a href="/llmfw/">llm-fw</a>
         <a href="/vibetags/">VibeTags</a>
         <a href="/llm-light/">llm-light</a>
-        <a href="/pricing.html" aria-current="page">Pricing</a>
+        <a data-sales="on" href="/pricing.html" aria-current="page">Pricing</a>
       </div>
       <div class="nav-actions">
         <a class="btn btn-ghost btn-sm" href="https://github.com/PIsberg">
@@ -57,7 +58,13 @@
 <main class="wrap" id="main">
 
   <section class="hero single">
-    <div class="hero-copy">
+    <div class="hero-copy" data-sales="off">
+      <p class="eyebrow">licensing &middot; async-test-lib</p>
+      <h1>Free for<br><span class="hl">non-commercial use.</span></h1>
+      <p class="lede">Commercial licences for async-test-lib are not on sale at the moment.
+      Commercial use still needs one: the PolyForm Noncommercial License does not grant it.</p>
+    </div>
+    <div class="hero-copy" data-sales="on">
       <p class="eyebrow">pricing &middot; async-test-lib</p>
       <h1>One licence,<br><span class="hl">priced to your team.</span></h1>
       <p class="lede">A commercial async-test-lib license is billed yearly and priced by the number of
@@ -74,7 +81,7 @@
     </div>
   </section>
 
-  <section class="section" id="tiers" style="padding-top: 40px">
+  <section class="section" id="tiers" data-sales="on" style="padding-top: 40px">
     <div class="table-wrap">
     <table>
       <thead>
@@ -139,7 +146,7 @@
     <a href="mailto:peter.isberg@deversity.se?subject=async-test-lib%20license">Email us</a>.</p>
   </section>
 
-  <section class="section" id="covers">
+  <section class="section" id="covers" data-sales="on">
     <div class="section-head">
       <p class="eyebrow">what a license covers</p>
       <h2>Bought once, used everywhere your team builds</h2>
@@ -185,9 +192,9 @@
       </div>
       <div class="card">
         <h3>Evaluation</h3>
-        <p>Trying it on a work codebase before you buy is fine. Email us if you want longer than a couple of weeks.</p>
+        <p>Trying it on a work codebase is fine. Email us if you want longer than a couple of weeks.</p>
       </div>
-      <div class="card">
+      <div class="card" data-sales="on">
         <h3>Looking for llm-fw?</h3>
         <p>The local prompt injection firewall has its own tiers, from <span data-eur="450">&euro;450</span> a year.</p>
         <a class="btn btn-ghost btn-sm" href="/llmfw/#tiers">llm-fw licensing</a>
@@ -216,7 +223,7 @@
     </div>
     <div class="foot-col">
       <h4>Company</h4>
-      <a href="/pricing.html">Pricing</a>
+      <a data-sales="on" href="/pricing.html">Pricing</a>
       <a href="https://github.com/PIsberg">GitHub</a>
       <a href="mailto:peter.isberg@deversity.se">Contact</a>
     </div>
@@ -239,6 +246,9 @@
 <script src="/assets/tier-prices.js"></script>
 <script>
 (function () {
+  // Commercial sales are off unless assets/flags.js says otherwise.
+  if (!(window.SITE_FLAGS && window.SITE_FLAGS.commercialSales)) return;
+
   var TOKEN = 'live_b240a77b002cdcfbfb7907b4783'; // client-side token: public by design
   // The yearly "each further 200 developers" price, EUR 3,000. Bands from 400 up
   // check out as the 200 to 399 price plus this one data-addons times. While this

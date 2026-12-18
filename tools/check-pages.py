@@ -17,6 +17,7 @@ Usage: python tools/check-pages.py
 import os
 import re
 import sys
+from html.parser import HTMLParser
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -179,7 +180,66 @@ def check(rel):
 
     problems.extend(band_problems(rel, html))
     problems.extend(currency_problems(html))
+    problems.extend(sales_problems(rel, html))
 
+    return problems
+
+
+class SalesMarkup(HTMLParser):
+    """Collect the ways to buy a licence that are not marked data-sales="on"."""
+
+    def __init__(self, rel):
+        super().__init__()
+        self.rel = rel
+        self.stack = []
+        self.exposed = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        on_sale = attrs.get("data-sales") == "on" or any(on for _tag, on in self.stack)
+        if tag not in VOID:
+            self.stack.append((tag, on_sale))
+        href = attrs.get("href") or ""
+        classes = (attrs.get("class") or "").split()
+        # The terms name the page that defines the price bands. That sentence stays
+        # while sales are off; the page it links to then says nothing is on sale.
+        in_terms_text = self.rel == "terms.html" and any(t == "p" for t, _on in self.stack)
+        sells = (
+            "buy" in classes or "price" in classes or "data-eur" in attrs
+            or re.match(r"mailto:.*subject=.*licen[cs]e", href, flags=re.I)
+            or (tag == "a" and href.endswith(("/pricing.html", "#tiers")) and not in_terms_text)
+        )
+        if sells and not on_sale:
+            self.exposed.append("line %d <%s>" % (self.getpos()[0], tag))
+
+    def handle_endtag(self, tag):
+        while self.stack and self.stack.pop()[0] != tag:
+            pass
+
+
+def sales_problems(rel, html):
+    """Everything that sells a licence must disappear when the sales flag is off.
+
+    assets/flags.js turns commercial sales on and off for the whole site, and
+    site.css hides data-sales="on" markup unless it says on. A price, Buy button,
+    licence email link or pricing link added without the attribute stays visible
+    with sales off, and nothing about the page looks wrong.
+    """
+    problems = []
+    head = html.split("</head>")[0]
+    if not re.search(r'<script src="/assets/flags\.js"></script>', head):
+        problems.append("does not load /assets/flags.js in <head>, so sales cannot be turned on here")
+    for value in re.findall(r'data-sales="([^"]*)"', html):
+        if value not in ("on", "off"):
+            problems.append('data-sales="%s" is neither on nor off, so no rule matches it' % value)
+    css = re.sub(r"\s+", " ", read("assets/site.css"))
+    if ('html:not(.sales-on) [data-sales="on"], html.sales-on [data-sales="off"] '
+            "{ display: none !important; }") not in css:
+        problems.append("assets/site.css no longer hides data-sales markup by the sales-on class")
+    parser = SalesMarkup(rel)
+    parser.feed(html)
+    if parser.exposed:
+        problems.append('sells a licence outside data-sales="on": %s' % ", ".join(parser.exposed))
     return problems
 
 

@@ -55,7 +55,8 @@
       'MessageDigest keeps state between update() and digest(). Share one across threads and two hashes get mixed. SHARED_MESSAGE_DIGEST catches it.',
       'It needs Java 21 or newer. Virtual threads arrived in 21, and so did a whole family of detectors for them.',
       'Free for non-commercial use under PolyForm Noncommercial 1.0.0. No license key needed.',
-      'A commercial license covers every developer in the band you buy. No per-seat keys.',
+      ...(window.SITE_FLAGS?.commercialSales
+        ? ['A commercial license covers every developer in the band you buy. No per-seat keys.'] : []),
       'JDBC connections, statements and result sets are not for sharing between threads. JDBC_CONNECTION_SHARED notices when you do.',
       'It also flags false sharing, livelocks, and explicit System.gc() calls in the middle of a concurrent test.',
       'The library is 52,000 lines of Java. Its tests are another 42,000, and the worked examples 28,000 on top of that. The tests are not the small half.',
@@ -65,7 +66,6 @@
       '144 example projects sit in the repo, one per bug shape: the buggy service, the sequential test that passes on it, and the @AsyncTest that does not.',
       'A consumer fixture resolves the published artifact exactly like a downstream user would, so "it works outside our own build" is something CI checks rather than something the README claims.',
       'All of it is public on GitHub. Every detector, every test, every example, the licence and the build. Nothing about how I was found is hidden from you.',
-      'async-test-lib has a whole chapter in the book Vibe Coding Architecture at Scale. Chapter 17, The Asynchronous Trap. I am not in it. I would have been the best part.',
     ],
     // Nice things about the library. Opinions, clearly labelled as such.
     nice: [

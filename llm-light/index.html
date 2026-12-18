@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="/assets/flags.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +46,7 @@
         <a href="/llmfw/">llm-fw</a>
         <a href="/vibetags/">VibeTags</a>
         <a href="/llm-light/" aria-current="page">llm-light</a>
-        <a href="/pricing.html">Pricing</a>
+        <a data-sales="on" href="/pricing.html">Pricing</a>
       </div>
       <div class="nav-actions">
         <a class="btn btn-ghost btn-sm" href="https://github.com/PIsberg/llm-light">
@@ -280,7 +281,13 @@ Retrieved 3 chunk(s), floor=60% of top:
         </ul>
         <a class="btn btn-ghost" href="#setup">Install it</a>
       </div>
-      <div class="card plan hot" id="tiers-pending">
+      <div class="card plan" data-sales="off">
+        <h3>Commercial</h3>
+        <p class="price-line">Not on sale</p>
+        <p>Commercial licences for llm-light are not being sold at the moment. Using it for a
+        for-profit company's work still needs one: the free licence does not cover it.</p>
+      </div>
+      <div class="card plan hot" id="tiers-pending" data-sales="on">
         <h3>Commercial</h3>
         <p class="price-line">Checkout opening soon</p>
         <p>Online licences are not on sale yet. Using llm-light for a for-profit company's work
@@ -303,7 +310,7 @@ Retrieved 3 chunk(s), floor=60% of top:
 
     <!-- Revealed by app.js once Paddle price IDs are configured. Until then a
          table of prices nobody can pay would only read as unfinished. -->
-    <div id="tiers-live" hidden>
+    <div id="tiers-live" data-sales="on" hidden>
       <div class="section-head" id="tiers" style="margin-top: 56px">
         <h2>Commercial tiers</h2>
         <p>The developer count is the number of developers who use llm-light. Billed yearly. From 200 developers up, each further 200 moves you to the next band.</p>
@@ -442,8 +449,9 @@ llm-light "what does OrderService do?"    <span class="cm"># one-shot, answer on
       <details>
         <summary>License?</summary>
         <p>PolyForm Noncommercial 1.0.0: free for personal, study, research and other
-        noncommercial use. Company use needs a <a href="#licensing">commercial licence</a>; online
-        checkout is not open yet, so email us in the meantime.</p>
+        noncommercial use. Company use needs a <a href="#licensing">commercial licence</a><span data-sales="on">; online
+        checkout is not open yet, so email us in the meantime</span><span data-sales="off">, which is not on
+        sale at the moment</span>.</p>
       </details>
     </div>
   </section>

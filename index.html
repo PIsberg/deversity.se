@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/mascot.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="/assets/flags.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
         <a href="/llmfw/">llm-fw</a>
         <a href="/vibetags/">VibeTags</a>
         <a href="/llm-light/">llm-light</a>
-        <a href="/pricing.html">Pricing</a>
+        <a data-sales="on" href="/pricing.html">Pricing</a>
       </div>
       <div class="nav-actions">
         <a class="btn btn-ghost btn-sm" href="https://github.com/PIsberg">
@@ -69,7 +70,7 @@
       the threads to collide, and reports what more than a hundred concurrency detectors
       observed.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/pricing.html">See pricing
+        <a class="btn btn-primary" data-sales="on" href="/pricing.html">See pricing
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
         <a class="btn btn-ghost" href="https://github.com/PIsberg/async-test-lib">
@@ -179,7 +180,7 @@
     <div class="section-head">
       <p class="eyebrow">licensing</p>
       <h2>Free to learn on, licensed to ship with</h2>
-      <p>Non-commercial use costs nothing and needs no key. Companies buy one annual licence, priced by team size.</p>
+      <p>Non-commercial use costs nothing and needs no key. <span data-sales="on">Companies buy one annual licence, priced by team size.</span><span data-sales="off">Commercial licences are not on sale at the moment.</span></p>
     </div>
     <div class="grid two">
       <div class="card plan">
@@ -194,7 +195,13 @@
           <li>Developers on free email providers count as non-commercial</li>
         </ul>
       </div>
-      <div class="card plan hot">
+      <div class="card plan" data-sales="off">
+        <h3>Commercial</h3>
+        <p class="price-line">Not on sale</p>
+        <p>Commercial licences for async-test-lib are not being sold at the moment. Commercial use
+        still needs one: the PolyForm Noncommercial License does not grant it.</p>
+      </div>
+      <div class="card plan hot" data-sales="on">
         <h3>Commercial</h3>
         <p class="price-line">From <span data-eur="250">&euro;250</span><small>/ year</small></p>
         <p>Priced by team size, in bands that keep rising as the team grows. A license covers every developer on your company email domain, up to the band you buy. There are no per-seat keys.</p>
@@ -203,7 +210,7 @@
           <li>Renews yearly, cancel any time</li>
           <li>Invoice or purchase order on request</li>
         </ul>
-        <a class="btn btn-primary" href="/pricing.html">See pricing
+        <a class="btn btn-primary" data-sales="on" href="/pricing.html">See pricing
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
       </div>
@@ -224,8 +231,8 @@
         </div>
         <p>Runs a test body on N threads for M rounds, forces the threads to collide, and reports what more than a hundred concurrency detectors observed.</p>
         <div class="p-foot">
-          <span class="badge">PolyForm NC &middot; commercial</span>
-          <a class="p-link" href="/pricing.html">Pricing
+          <span class="badge">PolyForm NC<span data-sales="on"> &middot; commercial</span></span>
+          <a class="p-link" data-sales="on" href="/pricing.html">Pricing
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
         </div>
@@ -237,7 +244,7 @@
         </div>
         <p>A firewall for LLM traffic that runs on your own machine. It intercepts every request your tools make to OpenAI, Anthropic, Gemini and a dozen other providers, blocks prompt injection in real time, redacts leaked credentials, and forwards clean traffic untouched. No cloud calls and no telemetry.</p>
         <div class="p-foot">
-          <span class="badge">PolyForm NC &middot; commercial</span>
+          <span class="badge">PolyForm NC<span data-sales="on"> &middot; commercial</span></span>
           <a class="p-link" href="/llmfw/">See llm-fw
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
@@ -263,7 +270,7 @@
         </div>
         <p>A terminal chat for asking Claude about a codebase and editing it. It indexes the repo on your machine, sends each question only the methods that answer it, keeps the rest in Anthropic's prompt cache, and routes simple lookups to Haiku. On 40 benchmark questions it cost a fifth of what Claude Code did.</p>
         <div class="p-foot">
-          <span class="badge">PolyForm NC &middot; commercial</span>
+          <span class="badge">PolyForm NC<span data-sales="on"> &middot; commercial</span></span>
           <a class="p-link" href="/llm-light/">See llm-light
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
@@ -274,9 +281,9 @@
 
   <section class="cta-band" aria-labelledby="cta-title">
     <h2 id="cta-title">Find the bug before your users do</h2>
-    <p>Add the annotation to one flaky test today. It is free for non-commercial use, and a commercial licence is priced by team size.</p>
+    <p>Add the annotation to one flaky test today. It is free for non-commercial use<span data-sales="on">, and a commercial licence is priced by team size</span>.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/pricing.html">See pricing</a>
+      <a class="btn btn-primary" data-sales="on" href="/pricing.html">See pricing</a>
       <a class="btn btn-ghost" href="mailto:peter.isberg@deversity.se">Talk to us</a>
     </div>
   </section>
@@ -302,7 +309,7 @@
     </div>
     <div class="foot-col">
       <h4>Company</h4>
-      <a href="/pricing.html">Pricing</a>
+      <a data-sales="on" href="/pricing.html">Pricing</a>
       <a href="https://github.com/PIsberg">GitHub</a>
       <a href="mailto:peter.isberg@deversity.se">Contact</a>
     </div>

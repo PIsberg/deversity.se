@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="/assets/flags.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +46,7 @@
         <a href="/llmfw/" aria-current="page">llm-fw</a>
         <a href="/vibetags/">VibeTags</a>
         <a href="/llm-light/">llm-light</a>
-        <a href="/pricing.html">Pricing</a>
+        <a data-sales="on" href="/pricing.html">Pricing</a>
       </div>
       <div class="nav-actions">
         <a class="btn btn-ghost btn-sm" href="https://github.com/PIsberg/llm-fw">
@@ -88,7 +89,7 @@
         <li>Free for noncommercial use</li>
         <li>No cloud calls, no telemetry</li>
         <li>Node.js 22+ &middot; Windows, macOS, Linux</li>
-        <li><a href="#licensing">Commercial licence</a> for company use</li>
+        <li data-sales="on"><a href="#licensing">Commercial licence</a> for company use</li>
       </ul>
     </div>
     <div class="hero-visual">
@@ -273,7 +274,7 @@
     <div class="section-head">
       <p class="eyebrow">licensing</p>
       <h2>Free for noncommercial use, paid for company use</h2>
-      <p>llm-fw is not open source. The same package does both jobs; what you buy is the right to use it commercially.</p>
+      <p>llm-fw is not open source. The same package does both jobs; what a commercial licence adds is the right to use it commercially.</p>
     </div>
     <div class="grid two">
       <div class="card plan">
@@ -288,7 +289,13 @@
         </ul>
         <a class="btn btn-ghost" href="#setup">Install it</a>
       </div>
-      <div class="card plan hot">
+      <div class="card plan" data-sales="off">
+        <h3>Commercial</h3>
+        <p class="price-line">Not on sale</p>
+        <p>Commercial licences for llm-fw are not being sold at the moment. Commercial use still
+        needs one: the PolyForm Noncommercial License does not grant it.</p>
+      </div>
+      <div class="card plan hot" data-sales="on">
         <h3>Commercial</h3>
         <p class="price-line">From <span data-eur="450">&euro;450</span><small>/ year</small></p>
         <p>Priced by team size. One licence covers everyone.</p>
@@ -311,6 +318,7 @@
       and on a shared standalone server. Embedding or redistributing llm-fw inside a product
       you sell needs an OEM agreement rather than a standard licence.</p>
 
+    <div data-sales="on">
     <div class="section-head" id="tiers" style="margin-top: 56px">
       <h2>Commercial tiers</h2>
       <p>The developer count is the number of developers whose traffic llm-fw inspects. Billed yearly. From 200 developers up, each further 200 moves you to the next band.</p>
@@ -381,6 +389,7 @@
     <p class="sub">Prefer an invoice or a purchase order, or want to talk first?
       <a href="mailto:peter.isberg@deversity.se?subject=llm-fw%20licence">Email us</a>.
       Read the <a href="/terms.html">terms</a> and the <a href="/refunds.html">refund policy</a>.</p>
+    </div>
   </section>
 
   <section class="section" id="setup">
@@ -427,21 +436,21 @@ llm-fw start</code></pre>
       </details>
       <details>
         <summary>I work at a company. Can I use the free licence?</summary>
-        <p>Not if the work is commercial. PolyForm Noncommercial covers personal projects, study, research, teaching, charities, schools, public research bodies and government institutions. Running llm-fw as part of a for-profit company's work is commercial use, even on one laptop, even in CI, and needs a <a href="#tiers">commercial licence</a>. Evaluating it before you buy is fine; email us if you want longer than a couple of weeks.</p>
+        <p>Not if the work is commercial. PolyForm Noncommercial covers personal projects, study, research, teaching, charities, schools, public research bodies and government institutions. Running llm-fw as part of a for-profit company's work is commercial use, even on one laptop, even in CI, and needs a <a href="#licensing">commercial licence</a><span data-sales="off">, which is not on sale at the moment</span>. Evaluating it at work is fine; email us if you want longer than a couple of weeks.</p>
       </details>
       <details>
         <summary>Is anything different in the paid version?</summary>
-        <p>No. It is the same software from the same npm package, with every feature available either way. What you buy is the right to use it commercially, plus priority support. Nothing is crippled to sell an upgrade, and there is no phone-home check.</p>
+        <p>No. It is the same software from the same npm package, with every feature available either way. What a commercial licence adds is the right to use it commercially, plus priority support. Nothing is crippled to sell an upgrade, and there is no phone-home check.</p>
       </details>
     </div>
   </section>
 
   <section class="cta-band" aria-labelledby="cta-title">
     <h2 id="cta-title">Put a firewall between your tools and the model</h2>
-    <p>Three commands on your own machine. Free for noncommercial use; one licence covers a whole company.</p>
+    <p>Three commands on your own machine. Free for noncommercial use<span data-sales="on">; one licence covers a whole company</span>.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#setup">Install llm-fw</a>
-      <a class="btn btn-ghost" href="#tiers">Commercial tiers</a>
+      <a class="btn btn-ghost" data-sales="on" href="#tiers">Commercial tiers</a>
     </div>
   </section>
 
@@ -468,7 +477,7 @@ llm-fw start</code></pre>
       <h4>llm-fw</h4>
       <a href="https://github.com/PIsberg/llm-fw" rel="noopener">GitHub</a>
       <a href="https://github.com/PIsberg/llm-fw/blob/main/docs/SCORECARD.md" rel="noopener">Detection scorecard</a>
-      <a href="#tiers">Licensing</a>
+      <a href="#licensing">Licensing</a>
     </div>
     <div class="foot-col">
       <h4>Legal</h4>
